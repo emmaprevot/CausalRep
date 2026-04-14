@@ -1,0 +1,50 @@
+## `configs/default.yaml`
+seed: 42
+device: cpu                  # change to cuda if you have GPU
+batch_size: 128
+epochs: 150                  # start with 50, we can go higher later
+lr: 0.00005
+z_dim: 32
+feat_img: 512
+feat_tab: 64
+num_sites: 4
+
+# === The important losses ===
+lambda_g: 7.0                 # OPTIMAL
+lambda_ortho: 0.005           
+lambda_site_adv: 1.0
+lambda_corr: 3.0
+lambda_dir: 3.0
+lambda_contrast: 0.3
+lambda_var_pred: 5.0        
+lambda_recon_g:  0.8         
+lambda_contrast_pert: 0.6     
+lambda_perturb: 0.12         
+
+
+# Data settings (keep these for Variant MNIST)
+use_variant_mnist: true
+data_root: data
+n_train_samples: 50000
+n_val_samples: 10000
+d_up: 4
+upstream_dim: 0
+treatment_alpha: 1.0
+noise_std: 0.1
+tab_dim: 64
+model_type:  factorized #   monolithic # standard # 
+ckpt_dir: ckpts/2heads_factorized
+
+
+
+
+# lambda_g: Forces the causal structural map z_up → z_disease to be accurate on factual data. High → strong mediation but risk of flat curves (g too rigid).
+# lambda_ortho: Encourages disentanglement (z_up and z_disease should be independent). High → better invariance but can make g flat (less sensitivity).
+# lambda_site_adv: Adversarial loss to make z_disease invariant to site (encourage generalization)
+# lambda_corr: Penalizes correlation between z_up and z_disease. Forces z_disease to be predictive of the outcome y.
+# lambda_dir: Enforces correct directionality of interventions (higher z_up → higher y).
+# lambda_contrast: Contrastive loss to ensure z_disease captures meaningful variations. Encourages shared patient information on z_up across modalities.
+# lambda_var_pred: Encourages the predicted z_disease to have variance (prevents collapse to a constant). 
+# lambda_recon_g: Reconstruction-like loss to ensure g(z_up) is close to actual z_disease, but with some tolerance (prevents overfitting).
+# lambda_contrast_pert: Contrastive loss between original and perturbed z_disease. Forces different interventions on z_up to produce different z_disease states. 
+# lambda_perturb: Controls how strong the perturbation is in the contrastive term.
