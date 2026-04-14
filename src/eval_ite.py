@@ -71,7 +71,7 @@ def compute_ite(model, loader, device, intervention_dim=0, scale=1.0):
             y_factual = out['y_hat'].detach().cpu().numpy()
 
             # Counterfactual: intervene on dimension
-            if hasattr(out, 'z_up'):
+            if 'z_up' in out:
                 z_up = out['z_up'].detach().cpu().numpy()
             else:
                 z_up = out['z_disease'].detach().cpu().numpy()  # standard uses φ as z_up
@@ -158,6 +158,7 @@ if __name__ == "__main__":
     parser.add_argument('--upstream_dim', type=int, default=0)
     parser.add_argument('--scale', type=float, default=1.0)
     parser.add_argument('--tab_dim', type=int, default=64)
+    parser.add_argument('--num_sites', type=int, default=4)
     args = parser.parse_args()
 
     main(args)

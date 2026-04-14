@@ -226,10 +226,12 @@ def compute_cf_curves(model: torch.nn.Module,
                         z_disease_cf_t = z_up_cf_t
 
                     # Masking (if requested)
+                    # mask='z_disease': ablate disease signal (tests direct path bypassing z_disease → should be ~0)
+                    # mask='z_up': freeze z_disease at factual value (blocks z_up→g→z_disease transmission → causal gain ~0)
                     if mask == 'z_disease':
                         z_disease_cf_t = torch.zeros_like(z_disease_cf_t)
                     elif mask == 'z_up':
-                        z_disease_cf_t = torch.zeros_like(z_disease_cf_t)  # or adjust as needed
+                        z_disease_cf_t = torch.from_numpy(base_z_disease.copy()).unsqueeze(0).to(device).float()
 
                     # Outcome prediction — use correct input size
                     if model_type == "standard":
